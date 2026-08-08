@@ -1,0 +1,451 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f0f14;
+            color: white;
+        }
+
+        /* NAVBAR */
+        nav {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            background: rgba(15, 15, 20, 0.9);
+            z-index: 1000;
+        }
+
+        nav h2 {
+            font-size: 25px;
+        }
+
+        nav h2 span {
+            color: #00e5ff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00e5ff;
+        }
+
+        /* HOME */
+        .home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 100px 10% 50px;
+        }
+
+        .home-text {
+            max-width: 600px;
+        }
+
+        .home-text p {
+            color: #00e5ff;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .home-text h1 {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .home-text h1 span {
+            color: #00e5ff;
+        }
+
+        .home-text h3 {
+            font-size: 25px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .home-text .description {
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #00e5ff;
+            color: #000;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px #00e5ff;
+        }
+
+        /* PROFILE IMAGE */
+        .home-image img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #00e5ff;
+            box-shadow: 0 0 35px #00e5ff;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 90px 10%;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 50px;
+        }
+
+        .title span {
+            color: #00e5ff;
+        }
+
+        /* ABOUT */
+        .about {
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        /* SKILLS */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill {
+            background: #181820;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            border: 1px solid #292934;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            transform: translateY(-8px);
+            border-color: #00e5ff;
+        }
+
+        .skill h3 {
+            margin-bottom: 10px;
+            color: #00e5ff;
+        }
+
+        .skill p {
+            color: #aaa;
+        }
+
+        /* PROJECTS */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project {
+            background: #181820;
+            padding: 25px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(-8px);
+        }
+
+        .project h3 {
+            color: #00e5ff;
+            margin-bottom: 12px;
+        }
+
+        .project p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* CONTACT */
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: #aaa;
+            margin: 12px;
+        }
+
+        .contact a {
+            color: #00e5ff;
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #08080c;
+            color: #888;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+
+            nav {
+                padding: 15px 5%;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .home {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .home-text h1 {
+                font-size: 40px;
+            }
+
+            .home-image img {
+                width: 220px;
+                height: 220px;
+            }
+
+            .skills-container,
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 70px 7%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <h2>My<span>Portfolio</span></h2>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- HOME -->
+    <section class="home" id="home">
+
+        <div class="home-text">
+            <p>Hello, I'm</p>
+
+            <h1>Asmina <span>Parveen</span></h1>
+
+            <h3>Web Developer & Creative Designer</h3>
+
+            <p class="description">
+                I create modern, beautiful and user-friendly websites
+                using HTML, CSS and JavaScript.
+            </p>
+
+            <a href="#contact" class="btn">Let's Connect</a>
+        </div>
+
+
+        <div class="home-image">
+
+            <!-- Replace profile.jpg with your photo -->
+            <img src="WhatsApp Image 2026-08-08 at 3.09.42 PM.jpeg" alt="My Profile Photo">
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about">
+
+        <h2 class="title">About <span>Me</span></h2>
+
+        <div class="about">
+
+            <p>
+                I am a passionate and creative web development learner
+                who enjoys creating stylish and responsive websites.
+                I love learning new technologies and turning ideas
+                into beautiful digital experiences.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+    <section id="skills">
+
+        <h2 class="title">My <span>Skills</span></h2>
+
+        <div class="skills-container">
+
+            <div class="skill">
+                <h3>HTML</h3>
+                <p>Creating clean and semantic web pages.</p>
+            </div>
+
+            <div class="skill">
+                <h3>CSS</h3>
+                <p>Designing modern and responsive layouts.</p>
+            </div>
+
+            <div class="skill">
+                <h3>JavaScript</h3>
+                <p>Adding interactive features to websites.</p>
+            </div>
+
+            <div class="skill">
+                <h3>Bootstrap</h3>
+                <p>Building responsive websites quickly.</p>
+            </div>
+
+            <div class="skill">
+                <h3>UI Design</h3>
+                <p>Creating attractive and user-friendly interfaces.</p>
+            </div>
+
+            <div class="skill">
+                <h3>Prompt Engineering</h3>
+                <p>Creating effective prompts for AI tools.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section id="projects">
+
+        <h2 class="title">My <span>Projects</span></h2>
+
+        <div class="projects">
+
+            <div class="project">
+                <h3>Portfolio Website</h3>
+                <p>
+                    A modern personal portfolio created using HTML
+                    and CSS.
+                </p>
+            </div>
+
+            <div class="project">
+                <h3>Event Management Website</h3>
+                <p>
+                    A stylish website concept for weddings,
+                    birthdays and corporate events.
+                </p>
+            </div>
+
+            <div class="project">
+                <h3>Country Search App</h3>
+                <p>
+                    A JavaScript project that searches and displays
+                    country information.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section id="contact">
+
+        <h2 class="title">Contact <span>Me</span></h2>
+
+        <div class="contact">
+
+            <p>📧 Email:
+                <a href="mailto:asmiraseed15@gmail.com">
+                    asmiraseed15@gmail.com
+                </a>
+            </p>
+
+            <p>📱 Phone: +91 82204 18021</p>
+
+            <p>📍 Location: Puducherry, India</p>
+
+            <br>
+
+            <a href="mailto:asmiraseed15@gmail.com" class="btn">
+                Send Message
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Asmina Parveen | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
+```
